@@ -44,7 +44,7 @@ GET /index.html HTTP/1.1
 
 1. origin-form：最常见，路径 + 查询字符串，服务器依靠请求头里的 `Host` 字段确定目标主机；
    例如 `/search?q=http&page=1`
-2. absolute-form：完整URL，客户端向 HTTP 代理服务器发送请求时使用；
+2. absolute-form：完整 URL，客户端向 HTTP 代理服务器发送请求时 **必须使用**；
    例如 `http://www.example.com/index.html`
 3. authority-form：没有协议和路径，只有域名 + 端口，用于建立一条 TCP 隧道，仅 `CONNECT` 方法使用；
    例如 `www.example.com:443`
@@ -102,7 +102,7 @@ Cookie: sessionid=8sKp9Rz...
 | Referer       | 来源页面 URL        | `Referer: https://www.example.com/page` |
 
 {% note info %}
-浏览器通过 `Origin` 字段主动告诉服务器这个请求是从哪个源发起的，服务器可以据此拒绝不可信的来源。`Origin` 由浏览器自动添加，页面无法伪造，主要应用于 **CORS 校验** 和 **CSRF 防护**。
+浏览器通过 `Origin` 字段主动告诉服务器这个请求是从哪个源发起的，服务器可以据此拒绝不可信的来源。`Origin` 由浏览器自动添加，页面无法伪造，主要应用于 **CORS 校验** 和 **CSRF 防护（跨站请求伪造）**。
 {% endnote %}
 
 {% note warning %}
@@ -115,9 +115,13 @@ Cookie: sessionid=8sKp9Rz...
 | ----------------- | ---------------------------------- | ----------------------------------- |
 | Cache-Control     | 缓存指令                           | `Cache-Control: no-cache`           |
 | If-Modified-Since | 条件请求，资源在此时间后修改才返回 | `If-Modified-Since: Mon, 23 Oct...` |
-| If-None-Match     | 条件请求，ETag 不匹配才返回        | `If-None-Match: "8f29d412b7c"`      |
-| If-Match          | 条件请求，ETag 匹配才返回          | `If-Match: "2e417c909a3"`           |
+| If-None-Match     | 条件请求，`ETag` 不匹配才返回      | `If-None-Match: "8f29d412b7c"`      |
+| If-Match          | 条件请求，`ETag` 匹配才返回        | `If-Match: "2e417c909a3"`           |
 | Range             | 请求部分内容，用于断点续传         | `Range: bytes=0-1023`               |
+
+{% note warning %}
+`Cache-Control` 既是请求头字段，也是响应头字段，但在浏览器环境下，**通常只出现在响应头中**。
+{% endnote %}
 
 {% note info no-icon %}
 `Range` 字段用于范围请求，可以实现 **断点续传**。客户端告知服务器需要读取的字节范围，服务器返回对应片段；传输中断后，客户端再次请求时从该位置继续获取剩余字节，不用重新下载全部资源，需要服务器支持 `Accept-Ranges: bytes`。
@@ -419,7 +423,7 @@ Access-Control-Allow-Origin: https://example.com
 
 可以直接把完整的 HTTP 请求报文通过 TCP 连接发送给服务器。
 
-`Nest / Express / Nginx` 的 HTTP 服务器底层全部都是 **TCP 服务器**，只是把字节当成 HTTP 报文来解析。你可以直接通过 TCP 连接发送原始的 HTTP 报文，或者通过 `fetch` 等方法组装后发送，本质都是向服务端的 **TCP socket** 发送符合 HTTP 规范的字节流。
+`Nest / Express / Nginx` 的 HTTP 服务器底层全部都是 **TCP 服务器**，只是把字节当成 HTTP 报文来解析。你可以直接通过 TCP 连接发送原始的 HTTP 报文，或者通过 `fetch` 等方法组装后发送，本质都是向服务端的 TCP `socket` 发送符合 HTTP 规范的字节流。
 
 ```javascript
 import net from "net";
