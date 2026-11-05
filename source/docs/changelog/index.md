@@ -8,6 +8,14 @@ toc: false
 
 ## 变更记录
 
+### v1.2.9 - 2026.11.06
+
+**docs: 新增 React Hooks 文档**
+{% note modern no-icon %}
+
+- 新增 React Hooks 文档
+  {% endnote %}
+
 ### v1.2.8 - 2026.11.03
 
 **docs: 新增 React 实现原理文档**
