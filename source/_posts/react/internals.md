@@ -347,6 +347,8 @@ function App() {
 
 #### 工作原理
 
+**双缓存树**
+
 `React` 借鉴了图形学里的 **双缓冲思想**（在内存里先画好下一帧，再一次性切换显示，避免用户看到不完整的界面），在内存中同时维护了两棵 `Fiber` 树：
 
 - `current` 树：与当前 UI 所对应的 `Fiber` 树；
@@ -357,6 +359,8 @@ function App() {
 {% note warning %}
 `React` 使用双缓存树的本质原因是协调支持中断和高优先级任务插队，导致已经修改了一部分的 `Fiber` 树 **可能需要完全回溯**，因此不能直接修改旧的 `current` 树，而是新建一个 `workInProgress` 树。
 {% endnote %}
+
+**树的遍历**
 
 `ReactElement` 树转化为 `workInProgress` 树是一个 **递归交替** 的过程：从根节点开始，对 `workInProgress` 树做 **深度优先遍历**（遍历开始时只有一个根节点），分为递（`beginWork`）和归（`completeWork`）两个动作交替进行，由 `workLoop` 循环驱动。
 
@@ -389,6 +393,8 @@ function App() {
 {% endnote %}
 
 `workLoop` 循环（即 `Render` 阶段）结束后，得到的是一棵 `workInProgress` 树，它携带了还未挂载到页面上的真实 `DOM` 元素，以及完整的 UI 变更清单，而 `Commit` 阶段的任务就是把这棵 `workInProgress` 树应用到真实 `DOM` 中。
+
+**应用更新**
 
 `Commit` 阶段会遍历 `workInProgress` 树中 **带副作用标记的节点**（通过 `subtreeFlags` 属性判断是否需要深入），根据每个节点的 `flags` 字段执行对应的 `DOM` 操作：
 
@@ -487,7 +493,7 @@ function App() {
 如果 `props` 频繁改变，`memo` 反而会徒增一次浅比较过程。
 {% endnote %}
 
-当驱动渲染的数据源发生变化时，`React` 会把待处理的状态更新记录到对应的 `current` 节点的 `updateQueue` 字段中，并将本次更新的优先级 `lane` 通过 `return` 指针冒泡到所有祖先节点的 `childLanes` 字段中，直到根节点。调度器再 **根据根节点汇总的优先级排序渲染任务**。
+当驱动渲染的数据源发生变化时，`React` 会把待处理的状态更新记录到对应的 `current` 节点的 `updateQueue` 字段中，并将本次更新的优先级 `lane` 通过 `return` 指针冒泡到所有祖先节点的 `childLanes` 字段中，直到根节点，调度器再 **根据根节点汇总的优先级插入本次渲染任务**。
 
 ### Render
 

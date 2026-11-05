@@ -1,7 +1,7 @@
 ---
 title: 存储机制
 date: 2026-10-24
-updated: 2026-10-24
+updated: 2026-11-06
 top_img: /img/series/browser.jpg
 cover: /img/covers/browser/storage.jpg
 series: browser
@@ -273,58 +273,6 @@ sessionStorage.clear();
 
 1. **自动保存文本框内容**，如果页面意外刷新，输入的内容能被恢复，关闭页面后不留下任何痕迹；
 2. 在分步填写、最后统一提交的场景中 **存储多步骤表单的中间数据**，关掉标签页后数据会自动清理。
-
-### Custom Hook
-
-```typescript
-import { useState, useEffect } from "react";
-
-const useStorage = <T>(key: string, initialValue: T, storage: Storage) => {
-  const [value, setValue] = useState<T>(() => {
-    try {
-      const item = storage.getItem(key);
-      return item ? JSON.parse(item) : initialValue;
-    } catch (error) {
-      console.error(`Error reading from localStorage: ${error}`);
-      return initialValue;
-    }
-  });
-
-  useEffect(() => {
-    try {
-      storage.setItem(key, JSON.stringify(value));
-    } catch (error) {
-      console.error(`Error writing to localStorage: ${error}`);
-    }
-  }, [value, key, storage]);
-
-  useEffect(() => {
-    if (storage !== window.localStorage) return;
-
-    const listener = (ev: StorageEvent) => {
-      if (ev.key === key) {
-        try {
-          const newValue = ev.newValue ? JSON.parse(ev.newValue) : null;
-          if (newValue !== null) {
-            setValue(newValue);
-          }
-        } catch (error) {
-          console.error(`Error parsing localStorage change: ${error}`);
-        }
-      }
-    };
-
-    window.addEventListener("storage", listener);
-    return () => {
-      window.removeEventListener("storage", listener);
-    };
-  }, [key]);
-
-  return [value, setValue] as const;
-};
-
-export default useStorage;
-```
 
 ## CacheStorage
 
