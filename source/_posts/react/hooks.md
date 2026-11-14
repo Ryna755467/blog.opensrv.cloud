@@ -280,6 +280,10 @@ export function ThemedButton() {
 
 `useRef` 接收一个 **任意类型** 的参数作为初始值，返回一个结构为 `{ current: initialValue }` 的对象。这个对象在组件的整个生命周期内 **保持不变**，可以通过 `ref.current` 读写数据。
 
+{% note warning %}
+如果 `useRef` 直接返回普通值，调用方就 **无法修改到跨渲染保存的那份数据**，它必须返回一个引用地址，`{ current: value }` 就是最简化的结构。
+{% endnote %}
+
 `useRef` 可以用来 **保存一个不影响渲染的值**：
 
 ```jsx
