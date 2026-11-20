@@ -26,7 +26,7 @@ top_img: /img/series/default.jpg
 
 ## Markdown
 
-此章节介绍 **站点内的文档** 会用到的部分 MD 语法，完整的内容请阅览 [MD 参考文档](/markdown/ "MD 参考文档")。
+此章节介绍 **站点内的文档** 会用到的部分 MD 语法，完整的内容请阅览 [Markdown 参考文档](/markdown/ "Markdown 参考文档")。
 
 ### 标题
 
@@ -154,7 +154,7 @@ I just love **bold text**.
 
 1. 用于 **指向另一篇文档**，例如：
    {% note modern no-icon %}
-   此章节介绍 **站点内的文档** 会用到的部分 MD 语法，完整的内容请阅览 [MD 参考文档](/markdown/ "MD 参考文档")。
+   此章节介绍 **站点内的文档** 会用到的部分 MD 语法，完整的内容请阅览 [Markdown 参考文档](/markdown/ "Markdown 参考文档")。
    {% endnote %}
 
 2. 用于 **跳转外部链接**，例如：
@@ -761,12 +761,12 @@ Object.entries(obj).forEach(([key, value]) => {
 **MD 语法**
 
 ```markdown
-{% btn '/markdown/',MD 参考文档,fas fa-location-arrow,pink block right larger %}
+{% btn '/markdown/',Markdown 参考文档,fas fa-location-arrow,pink block right larger %}
 ```
 
 **渲染效果**
 
-{% btn '/markdown/',MD 参考文档,fas fa-location-arrow,pink block right larger %}
+{% btn '/markdown/',Markdown 参考文档,fas fa-location-arrow,pink block right larger %}
 
 **使用场景**
 
@@ -1393,4 +1393,4 @@ series: javascript
 3. [Rinokit - A react library developed with dumi](https://rinokit.opensrv.cloud/ "Rinokit Library")
 4. [Markdown教程 - 最简明的Markdown语法入门指南](https://markdown.com.cn/ "Markdown 教程")
 
-{% btn '/markdown/',MD 参考文档,fas fa-location-arrow,pink block right larger %}
+{% btn '/markdown/',Markdown 参考文档,fas fa-location-arrow,pink block right larger %}
