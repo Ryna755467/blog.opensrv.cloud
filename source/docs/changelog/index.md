@@ -8,12 +8,20 @@ toc: false
 
 ## 变更记录
 
+### v1.3.1 - 2026.11.29
+
+**docs: 新增 Webpack 参考文档**
+{% note modern no-icon %}
+
+- 新增 Webpack 参考文档
+  {% endnote %}
+
 ### v1.3.0 - 2026.11.15
 
 **docs: 新增 React 状态管理文档**
 {% note modern no-icon %}
 
-- 新增状态管理文档
+- 新增 React 状态管理文档
   {% endnote %}
 
 ### v1.2.9 - 2026.11.06
@@ -184,7 +192,7 @@ toc: false
 {% note modern no-icon %}
 
 - 理科散文相关文档
-- MD 参考文档增加 Mermaid 图表示例
+- Markdown 参考文档增加 Mermaid 图表示例
 - 更新日志增加提交前缀规范
 - 目录结构调整
   {% endnote %}
@@ -229,7 +237,7 @@ toc: false
 
 - 侧边栏增加社交图标
 - 静态资源 URL 增加 hash 查询参数
-- MD 参考文档
+- Markdown 参考文档
   {% endnote %}
 
 ### v1.1.1 - 2026.09.10
