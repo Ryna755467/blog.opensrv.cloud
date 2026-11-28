@@ -1,7 +1,7 @@
 ---
 title: 状态管理
-date: 2026-11-05
-updated: 2026-11-05
+date: 2026-11-15
+updated: 2026-11-15
 top_img: /img/series/react.jpg
 cover: /img/covers/react/state-management.jpg
 series: react

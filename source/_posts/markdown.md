@@ -1,7 +1,7 @@
 ---
-title: MD 参考文档
+title: Markdown 参考文档
 date: 2026-09-10
-updated: 2026-09-15
+updated: 2026-11-20
 top_img: /img/series/markdown.jpg
 cover: /img/covers/markdown.jpg
 tags:
@@ -11,13 +11,13 @@ katex: true
 
 ## 快速阅读
 
-Markdown 是一种轻量级标记语言，由 John Gruber 于 2004 年创建。
+`Markdown` 是一种轻量级标记语言，由 John Gruber 于 2004 年创建。
 
 它的核心思想可以用一句话概括：**让文档易于阅读、易于书写，同时可以转换为结构化的 HTML。**
 
 ### 主要特点
 
-在 Markdown 出现之前，写网页内容通常要直接用 HTML，例如：
+在 `Markdown` 出现之前，写网页内容通常要直接用 HTML，例如：
 
 ```html
 <h1>整理书桌</h1>
@@ -36,7 +36,7 @@ HTML 表达能力很强，但问题也很明显：
 - 标签太多，写一段话要打一堆尖括号。
 - 纯文本状态下难读，不渲染就看不清结构。
 
-Markdown 用简单的符号代替了复杂的标签，例如：
+`Markdown` 用简单的符号代替了复杂的标签，例如：
 
 ```markdown
 # 整理书桌
@@ -51,85 +51,85 @@ Markdown 用简单的符号代替了复杂的标签，例如：
 桌面空出来之后，写东西的心情都好了很多。
 ```
 
-相对于 HTML 来说，Markdown 的符号更少，结构更清晰，纯文本状态下也能阅读。
+相对于 HTML 来说，`Markdown` 的符号更少，结构更清晰，纯文本状态下也能阅读。
 
 ### 工作原理
 
-Markdown 文件本质上是纯文本文件，扩展名通常为 `.md`，它本身不是最终展示，而是一种中间表达。
+`Markdown` 文件本质上是纯文本文件，扩展名通常为 `.md`，它本身不是最终展示，而是一种中间表达。
 
-Markdown 的工作流程可以概括为：
+`Markdown` 的工作流程可以概括为：
 
 {% mermaid '{"themeVariables": { "fontSize": "16px" }, "layout": "elk", "look": "handDrawn"}' %}
 flowchart LR
-A[源文件.md] --> B[Markdown 解析器]
+A[源文件.md] --> B[`Markdown` 解析器]
 B --> C[HTML 文本]
 C --> D[浏览器解析和渲染]
 {% endmermaid %}
 
-- 源文件：用 Markdown 语法编写的纯文本文件。
+- 源文件：用 `Markdown` 语法编写的纯文本文件。
 - 解析器：读取源文件并转换成对应的 HTML 标签。
 - HTML：解析器输出的结构化网页代码。
 - 页面渲染：浏览器把 HTML 渲染成最终看到的页面。
 
-Markdown 是一种 **写作格式**，HTML 是一种 **展示格式**，前者负责好写，后者负责好看。
+`Markdown` 是一种 **写作格式**，HTML 是一种 **展示格式**，前者负责好写，后者负责好看。
 
 {% note info %}
-常见的 Markdown 解析器有 `marked`、`markdown-it`、`CommonMark` 等。
+常见的 `Markdown` 解析器有 `marked`、`markdown-it`、`CommonMark` 等。
 {% endnote %}
 
 ### 设计理念
 
 **核心原则**
 
-John Gruber 在设计 Markdown 时，规定了几个核心原则：
+John Gruber 在设计 `Markdown` 时，规定了几个核心原则：
 
 1. 可读性优先
-   一份 Markdown 文档，即使不经过渲染，也应该能直接读懂。符号只是辅助，不会淹没内容本身。
+   一份 `Markdown` 文档，即使不经过渲染，也应该能直接读懂。符号只是辅助，不会淹没内容本身。
 
 2. 符号尽量少
    不需要像 HTML 那样为每个元素写开闭标签。`#` 就是标题，`-` 就是列表，`**` 就是加粗。
 
 3. 兼容 HTML
-   Markdown 允许直接嵌入 HTML。如果某个效果 Markdown 表达不了，可以直接写 HTML，两者可以混用。
+   `Markdown` 允许直接嵌入 HTML。如果某个效果 `Markdown` 表达不了，可以直接写 HTML，两者可以混用。
 
 4. 不追求完美
-   Markdown 不试图覆盖所有排版需求。它只解决常用的部分：标题、段落、列表、链接、图片、代码、引用等。
+   `Markdown` 不试图覆盖所有排版需求。它只解决常用的部分：标题、段落、列表、链接、图片、代码、引用等。
 
 可以概括为：让文档在源码状态下也保持可读，**把写作体验放在第一位**。
 
 **MD 方言**
 
-Markdown 没有严格的官方标准，因此出现了很多方言，在基础语法上做了扩展。
+`Markdown` 没有严格的官方标准，因此出现了很多方言，在基础语法上做了扩展。
 
 | 方言                            | 特点                       |
 | :------------------------------ | :------------------------- |
 | CommonMark                      | 最接近原始规范，有严格标准 |
-| GFM（GitHub Flavored Markdown） | 支持表格、任务列表、删除线 |
-| Markdown Extra                  | 支持脚注、定义列表、表格   |
-| MultiMarkdown                   | 支持元数据、交叉引用       |
+| GFM（GitHub Flavored `Markdown`） | 支持表格、任务列表、删除线 |
+| `Markdown` Extra                  | 支持脚注、定义列表、表格   |
+| Multi`Markdown`                   | 支持元数据、交叉引用       |
 
-GFM 是目前最流行的方言，在 GitHub、掘金、CSDN 上看到的 Markdown，基本都遵循 GFM 规范。
+GFM 是目前最流行的方言，在 GitHub、掘金、CSDN 上看到的 `Markdown`，基本都遵循 GFM 规范。
 
 ### 局限性
 
-Markdown 不是万能的，它也有边界：
+`Markdown` 不是万能的，它也有边界：
 
 - 排版控制弱：不能像 Word 那样精确控制字体、行距、页边距。
-- 复杂表格吃力：合并单元格、跨行跨列，Markdown 支持有限。
-- 不适合长文档：几十万字的文档，Markdown 的组织能力不如专业排版工具。
+- 复杂表格吃力：合并单元格、跨行跨列，`Markdown` 支持有限。
+- 不适合长文档：几十万字的文档，`Markdown` 的组织能力不如专业排版工具。
 - 方言不一致：不同平台的支持程度和渲染效果可能有差异。
 
-但作为技术文档、笔记记录的格式，Markdown 已经足够好用。
+但作为技术文档、笔记记录的格式，`Markdown` 已经足够好用。
 
 ## 基本语法
 
-基本语法是 Markdown 在设计之初定义的一组最核心的语法，几乎所有平台都支持。
+基本语法是 `Markdown` 在设计之初定义的一组最核心的语法，几乎所有平台都支持。
 
 ### 标题
 
 **MD 语法**
 
-Markdown 支持两种标题语法：**ATX 风格** 和 **Setext 风格**。
+`Markdown` 支持两种标题语法：**ATX 风格** 和 **Setext 风格**。
 
 ATX 风格：在文字前加 `#` 号，`#` 的数量代表标题层级（`1~6` 级）。
 
@@ -180,7 +180,7 @@ Setext 风格：在文字下方使用 `=` 或 `-` 来标记标题（仅支持两
 
 **MD 语法**
 
-在 Markdown 中，一个或多个连续的文本行，中间没有空行，会被视为同一个 **段落**。
+在 `Markdown` 中，一个或多个连续的文本行，中间没有空行，会被视为同一个 **段落**。
 
 用一个空行分隔，即可将文本划分成两个独立的段落。
 
@@ -224,14 +224,14 @@ Setext 风格：在文字下方使用 `=` 或 `-` 来标记标题（仅支持两
 
 - 行尾空格在编辑器里看不见、容易被自动删除，所以更推荐用 `\` 来强制换行。
 - 不要为了排版美观手动换行，长句交给渲染器自动折行即可。
-- 不要用缩进代替分段，Markdown 靠空行实现分段。
+- 不要用缩进代替分段，`Markdown` 靠空行实现分段。
 - 表格、列表、代码块内部不要用强制换行，这些结构有自己的换行规则。
 
 ### 强调
 
 **MD 语法**
 
-Markdown 支持两种强调语法：**斜体** 和 **加粗**，通过在文字两侧添加符号实现。
+`Markdown` 支持两种强调语法：**斜体** 和 **加粗**，通过在文字两侧添加符号实现。
 
 斜体：在文字两侧各加一个 `*` 或 `_`。
 
@@ -284,7 +284,7 @@ _斜体文字_
 
 **MD 语法**
 
-Markdown 支持两种列表：**有序列表** 和 **无序列表**，它们可以互相嵌套。
+`Markdown` 支持两种列表：**有序列表** 和 **无序列表**，它们可以互相嵌套。
 
 无序列表：在文字前加 `-`、`*` 或 `+`。
 
@@ -347,7 +347,7 @@ Markdown 支持两种列表：**有序列表** 和 **无序列表**，它们可�
 
 **MD 语法**
 
-Markdown 使用 `>` 表示引用。
+`Markdown` 使用 `>` 表示引用。
 
 在每一行的文字前加一个 `>`。
 
@@ -410,7 +410,7 @@ Markdown 使用 `>` 表示引用。
 
 **MD 语法**
 
-Markdown 使用 `![替代文字](图片地址 "图片标题")` 插入图片。
+`Markdown` 使用 `![替代文字](图片地址 "图片标题")` 插入图片。
 
 `![]()` 结构中，`!` 是图片标记，`[]` 是替代文字，`()` 是图片的路径或链接。
 
@@ -437,7 +437,7 @@ Markdown 使用 `![替代文字](图片地址 "图片标题")` 插入图片。
 
 **MD 语法**
 
-Markdown 使用 `[链接文字](链接地址 "链接标题")` 插入链接。
+`Markdown` 使用 `[链接文字](链接地址 "链接标题")` 插入链接。
 
 `[]()` 结构中，`[]` 是链接显示的文字，`()` 是跳转地址。
 
@@ -487,7 +487,7 @@ Markdown 使用 `[链接文字](链接地址 "链接标题")` 插入链接。
 
 **MD 语法**
 
-Markdown 支持两种代码语法：**行内代码** 和 **代码块**。
+`Markdown` 支持两种代码语法：**行内代码** 和 **代码块**。
 
 行内代码：在文字两侧各加一个反引号 `` ` ``。
 
@@ -533,7 +533,7 @@ greet("World")
 
 **MD 语法**
 
-Markdown 使用三个或更多的 `-`、`*` 或 `_` 表示分隔线。
+`Markdown` 使用三个或更多的 `-`、`*` 或 `_` 表示分隔线。
 
 符号之间可以加空格，数量也可以超过三个。
 
@@ -551,7 +551,7 @@ Markdown 使用三个或更多的 `-`、`*` 或 `_` 表示分隔线。
 
 ## 扩展语法
 
-扩展语法是由不同 Markdown 方言额外增加的功能，各平台的支持情况不一致。
+扩展语法是由不同 `Markdown` 方言额外增加的功能，各平台的支持情况不一致。
 
 ### 表格
 
@@ -658,7 +658,7 @@ $$
 ```
 
 {% note info %}
-Markdown 只提供了 `$...$` 这个 **容器**，内部的语法是由 `LaTeX` 定义的，再由 `MathJax` / `KaTeX` 这类渲染引擎画成数学符号。
+`Markdown` 只提供了 `$...$` 这个 **容器**，内部的语法是由 `LaTeX` 定义的，再由 `MathJax` / `KaTeX` 这类渲染引擎画成数学符号。
 {% endnote %}
 
 数学公式的 `LaTeX` 写法：
@@ -953,7 +953,7 @@ pie title Git Commit Type 占比
 
 ## 相关链接
 
-1. [Markdown Guide - 速查表](https://www.markdownguide.org/cheat-sheet/ "MD 速查表")
-2. [Markdown Guide - 基本语法](https://www.markdownguide.org/basic-syntax/ "MD 基本语法")
-3. [Markdown Guide - 扩展语法](https://www.markdownguide.org/extended-syntax/ "MD 扩展语法")
-4. [Markdown CN - 中文文档](https://markdown.com.cn/ "Markdown 教程")
+1. [`Markdown` Guide - 速查表](https://www.markdownguide.org/cheat-sheet/ "MD 速查表")
+2. [`Markdown` Guide - 基本语法](https://www.markdownguide.org/basic-syntax/ "MD 基本语法")
+3. [`Markdown` Guide - 扩展语法](https://www.markdownguide.org/extended-syntax/ "MD 扩展语法")
+4. [`Markdown` CN - 中文文档](https://markdown.com.cn/ "`Markdown` 教程")

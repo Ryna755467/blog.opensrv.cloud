@@ -1,7 +1,7 @@
 ---
 title: React Hooks
-date: 2026-11-04
-updated: 2026-11-04
+date: 2026-11-06
+updated: 2026-11-06
 top_img: /img/series/react.jpg
 cover: /img/covers/react/hooks.jpg
 series: react
