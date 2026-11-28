@@ -8,6 +8,14 @@ toc: false
 
 ## 变更记录
 
+### v1.3.1 - 2026.11.29
+
+**docs: 新增 Webpack 参考文档**
+{% note modern no-icon %}
+
+- 新增 Webpack 参考文档
+  {% endnote %}
+
 ### v1.3.0 - 2026.11.15
 
 **docs: 新增 React 状态管理文档**

@@ -11,16 +11,16 @@ categories:
 
 ## 快速阅读
 
-在 JavaScript 中，模块的作用是：将代码分割成 **独立、可复用** 的文件，每个文件拥有独立私有作用域，**通过导出、导入实现文件间代码复用**。
+在 JavaScript 中，模块的作用是将代码分割成 **独立、可复用** 的文件，每个文件拥有独立私有作用域，**通过导出、导入实现文件间代码复用**。
 
-主要有两大规范：**CommonJS（CJS，Node.js 旧规范）、ES Module（ESM，ES6 新标准）**。
+主要有两大规范：`CommonJS`（CJS，`Node.js` 旧规范）、`ES Module`（ESM，ES6 新标准）。
 
 ## CommonJS
 
-CommonJS 中，模块的导出本质是给 `module.exports` 对象赋值，所有需要对外暴露的内容都挂载在这个对象上。
+`CommonJS` 中，模块的导出本质是给 `module.exports` 对象赋值，所有需要对外暴露的内容都挂载在这个对象上。
 
 {% note warning %}
-CommonJS 是 Node.js 默认模块规范，浏览器不原生支持，**运行时同步加载**。
+`CommonJS` 是 `Node.js` 默认模块规范，浏览器不原生支持，**运行时同步加载**。
 {% endnote %}
 
 ### 导出和导入
@@ -90,7 +90,7 @@ p.sayHi(); // Hi, 张三
 
 ### 动态导出
 
-`require` 是 **运行时同步执行** 的，所以支持 **动态路径** 和 **条件导入**，这是 CommonJS 相比 ESModule 非常灵活的一点：
+`require` 是 **运行时同步执行** 的，所以支持 **动态路径** 和 **条件导入**，这是 `CommonJS` 相比 `ES Module` 非常灵活的一点：
 
 ```javascript
 // 动态路径
@@ -106,7 +106,7 @@ if (process.env.NODE_ENV === "dev") {
 
 ### 对象引用
 
-CommonJS 提供了 `exports` 变量，它是 `module.exports` 对象的引用，相当于在每个模块顶部默认执行了 `const exports = module.exports`。
+`CommonJS` 提供了 `exports` 变量，它是 `module.exports` 对象的引用，相当于在每个模块顶部默认执行了 `const exports = module.exports`。
 
 所以也可以直接给 `exports` 变量加属性来导出，和 `module.exports` 效果完全一致：
 
@@ -151,7 +151,7 @@ a(); // 打印'a'
    require("./init.js"); // 打印 '模块初始化'
    ```
 
-2. Node.js 中如果要在 CommonJS 里导入 ESModule 模块，不能用 `require`，必须用 `import()` 动态导入；而 ESModule 可以直接导入 CommonJS 模块。
+2. `Node.js` 中如果要在 `CommonJS` 里导入 `ES Module` 模块，不能用 `require`，必须用 `import()` 动态导入；而 `ES Module` 可以直接导入 `CommonJS` 模块。
 
    ```javascript
    async function loadESM() {
@@ -162,14 +162,14 @@ a(); // 打印'a'
    ```
 
    {% note info %}
-   `import()` 是 JavaScript 中用于 **异步、按需加载模块** 的语法：传入模块的路径，它会返回一个 `Promise` 对象，ES Module 和 CommonJS 都支持。
+   `import()` 是 JavaScript 中用于 **异步、按需加载模块** 的语法：传入模块的路径，它会返回一个 `Promise` 对象，`ES Module` 和 `CommonJS` 都支持。
    {% endnote %}
 
-3. CommonJS 是 **同步加载模块**。Node.js 中的模块都在本地磁盘，加载速度快；浏览器环境下模块需要网络请求，同步加载会阻塞渲染，所以浏览器端一般用 ES Module，或者把 CommonJS 打包成兼容浏览器的代码。
+3. `CommonJS` 是 **同步加载模块**。`Node.js` 中的模块都在本地磁盘，加载速度快；浏览器环境下模块需要网络请求，同步加载会阻塞渲染，所以浏览器端一般用 `ES Module`，或者把 `CommonJS` 打包成兼容浏览器的代码。
 
 ## ES Module
 
-ES Module 是 ES6 推出的标准模块化规范，目前已经成为浏览器和 Node.js 通用的模块化方案，彻底统一了前端和服务端的模块化标准，逐步取代了早期的 CommonJS、AMD 等非官方规范。
+`ES Module` 是 ES6 推出的标准模块化规范，目前已经成为浏览器和 `Node.js` 通用的模块化方案，彻底统一了前端和服务端的模块化标准，逐步取代了早期的 `CommonJS`、`AMD` 等非官方规范。
 
 ### 导出和导入
 
@@ -252,7 +252,7 @@ import "./init.js";
 
 **1. 静态解析**
 
-`import/export` 必须写在模块顶层，**不能用在条件判断、函数内部，也不支持动态路径**。这个限制让打包工具可以在编译阶段就分析出哪些模块代码没有被使用，直接删除（Tree Shaking 摇树优化），大幅减少打包体积。
+`import/export` 必须写在模块顶层，**不能用在条件判断、函数内部，也不支持动态路径**。这个限制让打包工具可以在编译阶段就分析出哪些模块代码没有被使用，直接删除（`Tree Shaking` 摇树优化），大幅减少打包体积。
 
 如果需要动态导入，可以使用 `import()` 语法，返回 `Promise`，支持动态路径和条件加载：
 
@@ -272,7 +272,7 @@ async function loadUtils() {
 
 **2. 只读引用**
 
-ESM 导出的是值的 **只读引用**，模块内部修改导出的值，外部导入的结果会同步更新，而 CommonJS 是 **值拷贝**。
+`ES Module` 导出的是值的 **只读引用**，模块内部修改导出的值，外部导入的结果会同步更新，而 `CommonJS` 是 **值拷贝**。
 
 ```javascript
 // count.js ESM导出
@@ -294,26 +294,26 @@ count = 2; // 报错：Assignment to constant variable
 
 **3. 模块缓存**
 
-和 CommonJS 一样，ESM 同一个模块只会被加载一次，**连续导入直接复用缓存**，不会重复执行模块代码。
+和 `CommonJS` 一样，`ES Module` 同一个模块只会被加载一次，**连续导入直接复用缓存**，不会重复执行模块代码。
 
 ### 使用场景
 
 **1. 浏览器中使用 ESM**
 
-只需要给 script 标签加 `type="module"` 属性即可。
+只需要给 `script` 标签加 `type="module"` 属性即可。
 
 {% hideToggle script 标签加载 %}
-普通 script 标签的加载逻辑是：
+普通 `script` 标签的加载逻辑是：
 
 1. 浏览器解析 HTML 碰到 `<script>` 时，暂停 HTML 解析，立刻去请求 `a.js`；
 2. 请求到之后立刻执行 `a.js`，执行完才会继续请求下一个 `b.js`；
 3. 所有 `<script>` 标签加载执行完，才会继续解析后面的 HTML、渲染页面。
 
-这种模式下，script 会 **阻塞页面渲染**，如果脚本大 / 网络慢，页面会长时间空白，这就是 **同步阻塞**。
+这种模式下，`script` 会 **阻塞页面渲染**，如果脚本大 / 网络慢，页面会长时间空白，这就是 **同步阻塞**。
 
-当用 `<script type="module">` 引入 ESM 模块时，默认行为和普通 script 完全不同，相当于自带 `defer` 属性：
+当用 `<script type="module">` 引入 `ESM` 模块时，默认行为和普通 `script` 完全不同，相当于自带 `defer` 属性：
 
-1. 浏览器解析 HTML 碰到 ESM script，不暂停 HTML 解析，后台 **异步请求** `main.js`；
+1. 浏览器解析 HTML 碰到 `ESM script`，不暂停 HTML 解析，后台 **异步请求** `main.js`；
 2. 拿到 `main.js` 后，不会立刻执行，而是先静态分析代码里的 `import` 依赖，继续异步并行请求所有依赖的子模块（比如 `main.js` 里 `import` 了 `utils.js`、`component.js`，这些请求是同时发的，不需要等前一个加载完）；
 3. 所有依赖模块都加载完成，且 **HTML 解析完毕** 后，再按模块的依赖顺序依次执行代码（先执行被依赖的子模块，再执行入口 `main.js`）。
 
@@ -321,12 +321,12 @@ count = 2; // 报错：Assignment to constant variable
 
 **2. Node.js 中使用 ESM**
 
-- 修改文件后缀为 `.mjs` ：只要文件后缀是 `.mjs`，Node.js 就会自动当做 ESM 解析。
-- 在 `package.json` 中设置 `"type": "module"` ：所有 `.js` 文件都会默认当做 ESM 解析，不需要改后缀，如果想要个别文件用 CommonJS 解析，把后缀改成 `.cjs` 即可。
+- 修改文件后缀为 `.mjs` ：只要文件后缀是 `.mjs`，`Node.js` 就会自动当做 `ESM` 解析。
+- 在 `package.json` 中设置 `"type": "module"` ：所有 `.js` 文件都会默认当做 `ESM` 解析，不需要改后缀，如果想要个别文件用 `CommonJS` 解析，把后缀改成 `.cjs` 即可。
 
 **3. ESM 中导入 CommonJS 模块**
 
-ESM 可以直接导入 CommonJS 模块，CommonJS 的 `module.exports` 会被当做 ESM 的默认导出。
+`ESM` 可以直接导入 `CommonJS` 模块，`CommonJS` 的 `module.exports` 会被当做 `ESM` 的默认导出。
 
 ```javascript
 // a.js 是CommonJS模块
@@ -348,13 +348,13 @@ import { name } from "./a.js";
 | 导出特性  | 导出值的引用（内部修改，外部导入会同步变化） | 导出值的拷贝（导出后内部修改不影响外部）     |
 | this 指向 | `undefined`（模块独立作用域）                | 指向 `module.exports`                        |
 | 动态导入  | `import()` 动态导入（返回 `Promise`）        | 原生支持动态 `require`                       |
-| 适用场景  | 浏览器 和 Node.js 通用                       | 仅 Node.js 原生支持                          |
+| 适用场景  | 浏览器和 `Node.js` 通用                      | 仅 `Node.js` 原生支持                        |
 
 **最佳实践**
 
-1. **优先使用 ESM 作为项目的模块化标准**：目前前端工程化工具都默认优先支持 ESM，Node.js 也已经全面兼容，ESM 是未来的主流。
-2. **尽量用命名导出代替默认导出**：命名导出可以强制名称一致，避免多人开发时自定义名称导致的混乱，同时更利于 Tree Shaking 优化。
-3. **避免混合使用 ESM 和 CommonJS**：混用会增加构建和运行时的复杂度，容易出现兼容性问题，新项目尽量统一用 ESM。
+1. **优先使用 ESM 作为项目的模块化标准**：目前前端工程化工具都默认优先支持 `ESM`，`Node.js` 也已经全面兼容，`ESM` 是未来的主流。
+2. **尽量用命名导出代替默认导出**：命名导出可以强制名称一致，避免多人开发时自定义名称导致的混乱，同时更利于 `Tree Shaking` 优化。
+3. **避免混合使用 ESM 和 CommonJS**：混用会增加构建和运行时的复杂度，容易出现兼容性问题，新项目尽量统一用 `ESM`。
 4. **动态导入用来做代码分割**：`import()` 非常适合做路由懒加载、按需加载（比如点击按钮才加载某个模块），可以大幅减少首屏包体积。
 
 ---
