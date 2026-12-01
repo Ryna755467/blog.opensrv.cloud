@@ -1,7 +1,7 @@
 ---
 title: 模块
 date: 2026-07-03
-updated: 2026-07-03
+updated: 2026-11-29
 top_img: /img/series/javascript.jpg
 cover: /img/covers/javascript/module.jpg
 series: javascript
@@ -11,7 +11,7 @@ categories:
 
 ## 快速阅读
 
-在 JavaScript 中，模块的作用是将代码分割成 **独立、可复用** 的文件，每个文件拥有独立私有作用域，**通过导出、导入实现文件间代码复用**。
+在 `JavaScript` 中，模块的作用是将代码分割成 **独立、可复用** 的文件，每个文件拥有独立私有作用域，**通过导出、导入实现文件间代码复用**。
 
 主要有两大规范：`CommonJS`（CJS，`Node.js` 旧规范）、`ES Module`（ESM，ES6 新标准）。
 
@@ -90,7 +90,7 @@ p.sayHi(); // Hi, 张三
 
 ### 动态导出
 
-`require` 是 **运行时同步执行** 的，所以支持 **动态路径** 和 **条件导入**，这是 `CommonJS` 相比 `ES Module` 非常灵活的一点：
+`require` 是 **运行时同步执行** 的，所以支持 **动态路径** 和 **条件导入**：
 
 ```javascript
 // 动态路径
@@ -111,13 +111,13 @@ if (process.env.NODE_ENV === "dev") {
 所以也可以直接给 `exports` 变量加属性来导出，和 `module.exports` 效果完全一致：
 
 ```javascript
-// user.js 用exports简化写法
+// user.js 用 exports 简化写法
 const name = "张三";
 function getUserInfo() {
   return { name, age: 18 };
 }
 
-// 直接给exports加属性，等价于给module.exports加属性
+// 直接给 exports 加属性，等价于给 module.exports 加属性
 exports.name = name;
 exports.getUserInfo = getUserInfo;
 ```
@@ -162,7 +162,7 @@ a(); // 打印'a'
    ```
 
    {% note info %}
-   `import()` 是 JavaScript 中用于 **异步、按需加载模块** 的语法：传入模块的路径，它会返回一个 `Promise` 对象，`ES Module` 和 `CommonJS` 都支持。
+   `import()` 是 `JavaScript` 中用于 **异步、按需加载模块** 的语法：传入模块的路径，它会返回一个 `Promise` 对象，`ES Module` 和 `CommonJS` 都支持。
    {% endnote %}
 
 3. `CommonJS` 是 **同步加载模块**。`Node.js` 中的模块都在本地磁盘，加载速度快；浏览器环境下模块需要网络请求，同步加载会阻塞渲染，所以浏览器端一般用 `ES Module`，或者把 `CommonJS` 打包成兼容浏览器的代码。
@@ -272,7 +272,7 @@ async function loadUtils() {
 
 **2. 只读引用**
 
-`ES Module` 导出的是值的 **只读引用**，模块内部修改导出的值，外部导入的结果会同步更新，而 `CommonJS` 是 **值拷贝**。
+`ES Module` 导出的是值的 **只读引用**，模块内部修改导出的值，外部的导入会同步更新，而 `CommonJS` 是 **值拷贝**：
 
 ```javascript
 // count.js ESM导出
@@ -298,33 +298,33 @@ count = 2; // 报错：Assignment to constant variable
 
 ### 使用场景
 
-**1. 浏览器中使用 ESM**
+**1. 在浏览器中使用 ESM**
 
 只需要给 `script` 标签加 `type="module"` 属性即可。
 
 {% hideToggle script 标签加载 %}
 普通 `script` 标签的加载逻辑是：
 
-1. 浏览器解析 HTML 碰到 `<script>` 时，暂停 HTML 解析，立刻去请求 `a.js`；
+1. 浏览器解析 `HTML` 碰到 `<script>` 时，暂停 `HTML` 解析，立刻去请求 `a.js`；
 2. 请求到之后立刻执行 `a.js`，执行完才会继续请求下一个 `b.js`；
-3. 所有 `<script>` 标签加载执行完，才会继续解析后面的 HTML、渲染页面。
+3. 所有 `<script>` 标签加载执行完，才会继续解析后面的 `HTML`、渲染页面。
 
 这种模式下，`script` 会 **阻塞页面渲染**，如果脚本大 / 网络慢，页面会长时间空白，这就是 **同步阻塞**。
 
 当用 `<script type="module">` 引入 `ESM` 模块时，默认行为和普通 `script` 完全不同，相当于自带 `defer` 属性：
 
-1. 浏览器解析 HTML 碰到 `ESM script`，不暂停 HTML 解析，后台 **异步请求** `main.js`；
+1. 浏览器解析 `HTML` 碰到 `ESM script`，不暂停 `HTML` 解析，后台 **异步请求** `main.js`；
 2. 拿到 `main.js` 后，不会立刻执行，而是先静态分析代码里的 `import` 依赖，继续异步并行请求所有依赖的子模块（比如 `main.js` 里 `import` 了 `utils.js`、`component.js`，这些请求是同时发的，不需要等前一个加载完）；
-3. 所有依赖模块都加载完成，且 **HTML 解析完毕** 后，再按模块的依赖顺序依次执行代码（先执行被依赖的子模块，再执行入口 `main.js`）。
+3. 所有依赖模块都加载完成，且 **`HTML` 解析完毕** 后，再按模块的依赖顺序依次执行代码（先执行被依赖的子模块，再执行入口 `main.js`）。
 
 {% endhideToggle %}
 
-**2. Node.js 中使用 ESM**
+**2. 在 Node.js 中使用 ESM**
 
 - 修改文件后缀为 `.mjs` ：只要文件后缀是 `.mjs`，`Node.js` 就会自动当做 `ESM` 解析。
 - 在 `package.json` 中设置 `"type": "module"` ：所有 `.js` 文件都会默认当做 `ESM` 解析，不需要改后缀，如果想要个别文件用 `CommonJS` 解析，把后缀改成 `.cjs` 即可。
 
-**3. ESM 中导入 CommonJS 模块**
+**3. 在 ESM 中导入 CommonJS 模块**
 
 `ESM` 可以直接导入 `CommonJS` 模块，`CommonJS` 的 `module.exports` 会被当做 `ESM` 的默认导出。
 

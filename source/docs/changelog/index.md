@@ -1,12 +1,20 @@
 ---
 title: 更新日志
 date: 2026-06-01
-updated: 2026-09-24
+updated: 2026-06-01
 top_img: /img/series/default.jpg
 toc: false
 ---
 
 ## 变更记录
+
+### v1.3.2 - 2026.12.02
+
+**docs: JavaScript 系列文档规范化**
+{% note modern no-icon %}
+
+- JavaScript 系列文档规范化
+  {% endnote %}
 
 ### v1.3.1 - 2026.11.29
 

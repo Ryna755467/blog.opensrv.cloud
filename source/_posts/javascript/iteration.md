@@ -1,7 +1,7 @@
 ---
 title: 遍历
 date: 2026-07-05
-updated: 2026-07-05
+updated: 2026-12-01
 top_img: /img/series/javascript.jpg
 cover: /img/covers/javascript/iteration.jpg
 series: javascript
@@ -256,6 +256,7 @@ console.log(result2); // [4, 8, 12]
 
 {% note primary no-icon %}
 **reduce 与 map、forEach 的区别**
+
 `map` 强制返回和原数组长度相等的新数组；`forEach` 强制返回 `undefined`；而 `reduce` 的返回值完全自定义，如果返回数组，**长度可以任意控制**。
 {% endnote %}
 
@@ -285,7 +286,8 @@ Object.entries(obj).forEach(([key, value]) => {
 ```
 
 {% note primary no-icon %}
-**静态方法 和 原型方法 的区别**
+**静态方法和原型方法**
+
 静态方法的 `this` 指向类本身（即构造函数），只能访问类的静态属性和其他静态方法，**拿不到实例的属性**。
 
 1. 不需要依赖具体实例数据、属于整个类的通用工具能力，就定义为 **静态方法**；
@@ -448,10 +450,11 @@ for (const [index, value] of arr.entries()) {
 
 {% endnote %}
 
-**原生可迭代对象**：数组、字符串、Map、Set 等。
+**原生可迭代对象**：数组、字符串、`Map`、`Set` 等。
 
 {% note success no-icon %}
 **临时包装对象**
+
 字符串、数字、布尔值都是基本数据类型，本质不是对象，是不能调用方法、访问属性的。JS 为了让基本类型也能方便地使用配套能力，设计了 **临时包装对象机制**：
 
 对基本数据类型调用方法、访问属性时（比如 `str.length`），JS 会自动做3件事：
