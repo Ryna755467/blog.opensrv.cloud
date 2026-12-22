@@ -8,6 +8,14 @@ toc: false
 
 ## 变更记录
 
+### v1.3.3 - 2026.12.23
+
+**docs: 应用实例文档规范化**
+{% note modern no-icon %}
+
+- 应用实例文档规范化
+  {% endnote %}
+
 ### v1.3.2 - 2026.12.02
 
 **docs: JavaScript 系列文档规范化**
