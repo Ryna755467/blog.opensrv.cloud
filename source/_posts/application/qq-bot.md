@@ -1,7 +1,7 @@
 ---
 title: QQ Bot
 date: 2026-09-24
-updated: 2026-09-24
+updated: 2026-12-23
 top_img: /img/series/application.jpg
 cover: /img/covers/application/qq-bot.jpg
 series: application
@@ -11,22 +11,22 @@ categories:
 
 ## 快速阅读
 
-记录一个基于 OneBot 11 通信标准的 QQ 机器人应用的完整实现过程。
+记录一个基于 `OneBot 11` 通信标准的 QQ 机器人应用的完整实现过程。
 
 ### 功能概述
 
-通过与 QQ 机器人帐号对话调用 OneBot Server 应用层提供的服务。
+通过与 QQ 机器人帐号对话调用 `OneBot Server` 应用层提供的服务。
 
 1. 通过 `/upload` 指令上传群文件到服务器；
-2. 通过 `/remote <指令>` 发送 RCON 命令到 `Left 4 Dead 2` 服务器，并回传执行结果；
+2. 通过 `/remote <指令>` 发送 `RCON` 命令到 `Left 4 Dead 2` 服务器，并回传执行结果；
 3. 通过 `/help` 指令获取所有插件的使用说明；
 4. 直接和大模型进行对话，支持输入文本、图片、视频、文件等内容。
 
 ### 核心节点
 
-1. NapCat 协议层：负责把 QQ 底层消息封装成 OneBot 标准，并与应用层进行通信；
-2. OneBot Server 应用层：负责解析协议层推送的事件并调用相应的插件进行处理；
-3. LLM API Server 接口层：提供通用的大模型对话服务。
+1. `NapCat` 协议层：负责把 QQ 底层消息封装成 `OneBot` 标准，并与应用层进行通信；
+2. `OneBot Server` 应用层：负责解析协议层推送的事件并调用相应的插件进行处理；
+3. `LLM API Server` 接口层：提供通用的大模型对话服务。
 
 ### 运行效果
 
@@ -39,28 +39,28 @@ categories:
 
 ## 协议层
 
-协议层为 **NapCat**，是一个基于 NTQQ（PC 新版 QQ）的无头 Bot 协议端。
+协议层为 `NapCat`，是一个基于 `NTQQ`（PC 新版 QQ）的无头 Bot 协议端。
 
 {% note info %}
-你也可以选择 **OpenShamrock** 等其他协议端，一般都是 OneBot 通信标准，它们的区别主要在于底层平台，例如 **OpenShamrock** 的宿主系统是 Android，依赖安卓 QQ 运行（PC 需要安卓模拟器）。
+你也可以选择 `OpenShamrock` 等其他协议端，一般都是 `OneBot` 通信标准，它们的区别主要在于底层平台，例如 `OpenShamrock` 的宿主系统是 `Android`，依赖安卓 QQ 运行（PC 需要安卓模拟器）。
 {% endnote %}
 
 ### 核心功能
 
-**NapCat** 可以通过 IPC（进程间通信技术） 调用 NTQQ 原生能力，核心作用是把 QQ 底层消息封装成 **OneBot 标准**，并与你的应用层进行通信。
+`NapCat` 可以通过 `IPC`（进程间通信技术） 调用 `NTQQ` 原生能力，核心作用是把 QQ 底层消息封装成 `OneBot` 标准，并与你的应用层进行通信。
 
 {% note info %}
-**OneBot** 是一套通信标准，定义了协议层和应用层之间的通信规范，它的核心价值是解耦协议层和应用层，只要按照统一的通信标准实现，机器人业务就可以无代价接入不同的协议端。
+`OneBot` 是一套通信标准，定义了协议层和应用层之间的通信规范，它的核心价值是解耦协议层和应用层，只要按照统一的通信标准实现，机器人业务就可以无代价接入不同的协议端。
 {% endnote %}
 
-关于 OneBot 的接口标准，请参考 [OneBot - 官方文档](https://onebot.dev/)
+关于 `OneBot` 的接口标准，请参考 [OneBot - 官方文档](https://onebot.dev/)
 
 #### 网络配置
 
-可以在 WebUI 中修改 NapCat 的 **网络配置**，让它作为客户端或服务器与应用层进行通信。
+可以在 `WebUI` 中修改 `NapCat` 的 **网络配置**，让它作为客户端或服务器与应用层进行通信。
 
 {% note info %}
-HTTP 请求是单向的，但你可以在 NapCat 中同时创建 HTTP 客户端和 HTTP 服务器来实现 **双向收发消息**。
+HTTP 请求是单向的，但你可以在 `NapCat` 中同时创建 HTTP 客户端和 HTTP 服务器来实现 **双向收发消息**。
 {% endnote %}
 
 **NapCat 作为 HTTP 客户端**
@@ -70,45 +70,45 @@ HTTP 请求是单向的，但你可以在 NapCat 中同时创建 HTTP 客户端�
 ![](/img/captures/application/qq-bot/ch2-01.jpg)
 
 {% note warning %}
-这种配置下，应用层可以接收来自 QQ 用户的消息，但无法连接 NapCat 客户端向 QQ 用户发送消息。
+这种配置下，应用层可以接收来自 QQ 用户的消息，但无法连接 `NapCat` 客户端向 QQ 用户发送消息。
 {% endnote %}
 
 **NapCat 作为 HTTP 服务器**
 
-应用层可以向 NapCat 指定的 HTTP 服务器推送事件。
+应用层可以向 `NapCat` 指定的 HTTP 服务器推送事件。
 
 ![](/img/captures/application/qq-bot/ch2-02.jpg)
 
 {% note warning %}
-这种配置下，应用层可以连接 NapCat 服务器向 QQ 用户发送消息，但无法接收来自 QQ 用户的消息。
+这种配置下，应用层可以连接 `NapCat` 服务器向 QQ 用户发送消息，但无法接收来自 QQ 用户的消息。
 {% endnote %}
 
 **NapCat 作为 WebSocket 客户端**
 
-NapCat 通过 WebSocket 连接到应用层的 `ws` 或 `wss` 地址，可以双向发送 `JSON` 格式的事件和处理请求。
+`NapCat` 通过 `WebSocket` 连接到应用层的 `ws` 或 `wss` 地址，可以双向发送 `JSON` 格式的事件和处理请求。
 
 ![](/img/captures/application/qq-bot/ch2-03.jpg)
 
 **NapCat 作为 WebSocket 服务器**
 
-应用层作为 WebSocket 客户端主动连接 NapCat 的服务器。
+应用层作为 `WebSocket` 客户端主动连接 `NapCat` 的服务器。
 
 ![](/img/captures/application/qq-bot/ch2-04.jpg)
 
 {% note info %}
-NapCat 可以作为 WebSocket 客户端和服务器，两种方式的通信能力是完全一致的，差异仅在于它和应用层 **谁主动发起连接**。
+`NapCat` 可以作为 `WebSocket` 客户端和服务器，两种方式的通信能力是完全一致的，差异仅在于它和应用层 **谁主动发起连接**。
 {% endnote %}
 
 #### 消息通信
 
-关于 NapCat 的请求接口和消息格式，请参考 [NapCatQQ - 官方文档](https://napneko.github.io/)
+关于 `NapCat` 的请求接口和消息格式，请参考 [NapCatQQ - 官方文档](https://napneko.github.io/)
 
 ![请求接口](/img/captures/application/qq-bot/ch2-05.jpg)
 ![消息格式](/img/captures/application/qq-bot/ch2-06.jpg)
 
 #### 管理后台
 
-**WebUI** 是 NapCat 自带的网页管理后台，默认端口为 `6099`，可以用浏览器直接访问操作（需要 Token 鉴权），不用手动修改 `JSON` 配置文件。
+`WebUI` 是 `NapCat` 自带的网页管理后台，默认端口为 `6099`，可以用浏览器直接访问操作（需要 Token 鉴权），不用手动修改 `JSON` 配置文件。
 
 ![WebUI](/img/captures/application/qq-bot/ch2-07.jpg)
 
@@ -116,14 +116,16 @@ NapCat 可以作为 WebSocket 客户端和服务器，两种方式的通信能�
 
 1. QQ 账号管理：支持多账号、查看登录状态、下线账号、快速重登；
 2. 网络配置修改：可视化新建、编辑、启用、禁用网络连接；
-3. 实时日志查看：查看 NapCat 运行日志、QQ 消息等信息；
-4. 进程与版本控制：重启 NapCat、检查更新、管理插件等。
+3. 实时日志查看：查看 `NapCat` 运行日志、QQ 消息等信息；
+4. 进程与版本控制：重启 `NapCat`、检查更新、管理插件等。
 
 **注意事项**
 
-早期 NapCat 的默认监听地址是 `0.0.0.0`，且低版本 WebUI 默认弱 Token `'napcat'`，大量用户直接把 `6099` 端口暴露到公网并使用默认 Token，攻击者用端口扫描器全网扫描特征端口，找到大量暴露、无鉴权的 NapCat 实例，直接调用 API 控制机器人 QQ 在群里发送违规、违法信息，导致腾讯风控批量触发，大量机器人 QQ、群聊被永久封禁。
+早期 `NapCat` 的默认监听地址是 `0.0.0.0`，且低版本 `WebUI` 默认弱 Token `'napcat'`，大量用户直接把 `6099` 端口暴露到公网并使用默认 Token，攻击者用端口扫描器全网扫描特征端口，找到大量暴露、无鉴权的 `NapCat` 实例，直接调用 API 控制机器人 QQ 在群里发送违规、违法信息，导致腾讯风控批量触发，大量机器人 QQ、群聊被永久封禁。
 
+{% note warning %}
 这些安全类的配置不能忽略，非 `80` / `443` 端口不需要经过备案就能开放，如果你的云服务器防火墙没有设置端口拦截，那么程序监听 `0.0.0.0` 就意味着它会直接暴露在公网中。
+{% endnote %}
 
 ### 系统结构
 
@@ -168,16 +170,16 @@ flowchart LR
 
 ## 应用层
 
-应用层为 **OneBot Server**，是一个基于 NestJS + WebSocket 实现的 QQ 机器人服务端。
+应用层为 `OneBot Server`，是一个基于 `NestJS` + `WebSocket` 实现的 QQ 机器人服务端。
 
 {% note info %}
-你也可以选择开源的机器人框架例如 `NoneBot2`、`Koishi` 等与 NapCat 协议层进行对接，但也带来很多约束，自由度会受到限制。
+你也可以选择开源的机器人框架例如 `NoneBot2`、`Koishi` 等与 `NapCat` 协议层进行对接，但也带来很多约束，自由度会受到限制。
 {% endnote %}
 
 ### 核心功能
 
 1. 通过 `/upload` 指令上传群文件到服务器；
-2. 通过 `/remote <指令>` 发送 RCON 命令到 `Left 4 Dead 2` 服务器，并回传执行结果；
+2. 通过 `/remote <指令>` 发送 `RCON` 命令到 `Left 4 Dead 2` 服务器，并回传执行结果；
 3. 通过 `/help` 指令获取所有插件的使用说明；
 4. 直接和大模型进行对话，支持输入文本、图片、视频、文件等内容。
 
@@ -226,7 +228,7 @@ DB_DATABASE=onebot_server
 
 **BotConversation 会话表**
 
-接口层 LLM API Server 使用 `conversationId` 存储会话上下文，在多轮会话场景中请求体需要携带 `prompt` 和 `conversationId`，因此应用层需要把 `uid` → `conversationId` 的映射存进这张表。
+接口层 `LLM API Server` 使用 `conversationId` 存储会话上下文，在多轮会话场景中请求体需要携带 `prompt` 和 `conversationId`，因此应用层需要把 `uid` → `conversationId` 的映射存进这张表。
 
 `uid` 的设计实现了两级隔离：
 
@@ -241,13 +243,13 @@ DB_DATABASE=onebot_server
 
 **NapCatMessage 消息表**
 
-当用户使用 QQ 的 **引用回复** 功能回复某条消息时，NapCat 推送的事件中只有一个 `reply` 段携带被引用消息的 `message_id`，不带原文内容，因此应用层需要存储每一条消息的原始内容，通过反查这张表，递归还原出被引用消息的完整内容（包括文字、图片、视频等）。
+当用户使用 QQ 的 **引用回复** 功能回复某条消息时，`NapCat` 推送的事件中只有一个 `reply` 段携带被引用消息的 `message_id`，不带原文内容，因此应用层需要存储每一条消息的原始内容，通过反查这张表，递归还原出被引用消息的完整内容（包括文字、图片、视频等）。
 
-| 字段      | 类型   | 说明                                   |
-| --------- | ------ | -------------------------------------- |
-| id        | number | 主键 - 直接使用 NapCat 的 `message_id` |
-| data      | JSON   | 整条 `NapCatEvent` 事件的原始内容      |
-| createdAt | Date   | 消息发送时间，`TypeORM` 自动填充       |
+| 字段      | 类型   | 说明                                     |
+| --------- | ------ | ---------------------------------------- |
+| id        | number | 主键 - 直接使用 `NapCat` 的 `message_id` |
+| data      | JSON   | 整条 `NapCatEvent` 事件的原始内容        |
+| createdAt | Date   | 消息发送时间，`TypeORM` 自动填充         |
 
 {% note warning %}
 引用可能是 **递归** 的，因此必须存储完整的原始事件，才能正确还原引用链。
@@ -259,7 +261,7 @@ DB_DATABASE=onebot_server
 
 **核心作用**
 
-NapCat 推送的事件中，图片、音频、视频、文件 URL 是腾讯媒体服务器生成的临时链接，携带过期、`token` 校验、防盗链等，无法被 LLM 直接读取，应用层可以通过静态资源服务将其转存到服务器本地并生成新的公网链接，再拼接到 `prompt` 中即可被 LLM 解析。
+`NapCat` 推送的事件中，图片、音频、视频、文件 URL 是腾讯媒体服务器生成的临时链接，携带过期、`token` 校验、防盗链等，无法被 LLM 直接读取，应用层可以通过静态资源服务将其转存到服务器本地并生成新的公网链接，再拼接到 `prompt` 中即可被 LLM 解析。
 
 {% note warning %}
 Bot 服务 **不能直接暴露在公网中**，无法对外提供文件，因此需要在入口文件中单独启动静态资源服务，监听不同的端口。
@@ -267,7 +269,7 @@ Bot 服务 **不能直接暴露在公网中**，无法对外提供文件，因�
 
 **实现原理**
 
-全局内置统一的下载方法 `download`，可以将 NapCat 推送的临时资源链接下载到根目录的 `public` 文件夹中，用 `UUID` 命名（避免同文件名覆盖），并返回公网链接。
+全局内置统一的下载方法 `download`，可以将 `NapCat` 推送的临时资源链接下载到根目录的 `public` 文件夹中，用 `UUID` 命名（避免同文件名覆盖），并返回公网链接。
 
 ```typescript
 let prompt = "";
@@ -325,14 +327,14 @@ return prompt;
 ```
 
 {% note warning %}
-NapCat 推送的临时链接后缀名是不可靠的，需要通过二进制识别并追加新的文件名后缀，才能被正确解析。
+`NapCat` 推送的临时链接后缀名是不可靠的，需要通过二进制识别并追加新的文件名后缀，才能被正确解析。
 {% endnote %}
 
 #### 内置插件
 
-应用层收到 NapCat 消息后，会调用相应的插件处理，插件按优先级依次匹配：`UploadPlugin` → `RconPlugin` → `HelpPlugin` → `ChatPlugin`。其中 `ChatPlugin` 为兜底插件，无条件命中，放在最后。
+应用层收到 `NapCat` 消息后，会调用相应的插件处理，插件按优先级依次匹配：`UploadPlugin` → `RconPlugin` → `HelpPlugin` → `ChatPlugin`。其中 `ChatPlugin` 为兜底插件，无条件命中，放在最后。
 
-1. `UploadPlugin`
+{% label UploadPlugin pink %}
 
 用于上传群文件到服务器，指令为 `/upload`。
 
@@ -346,7 +348,7 @@ UPLOAD_ALLOWED_GROUPS=ID1,ID2
 
 **实现原理**
 
-插件会向 NapCat 发送 `get_group_file_url` 消息，在群文件根目录查找 `UPLOAD_FOLDER_NAME` 指定的文件夹，遍历其中全部文件，发送 `get_group_file_url` 消息逐个获取下载链接并转存到 `UPLOAD_SAVE_DIR` 指定的目录中，插件还会实时推送文件上传进度（已存在的文件自动跳过）。
+插件会向 `NapCat` 发送 `get_group_file_url` 消息，在群文件根目录查找 `UPLOAD_FOLDER_NAME` 指定的文件夹，遍历其中全部文件，发送 `get_group_file_url` 消息逐个获取下载链接并转存到 `UPLOAD_SAVE_DIR` 指定的目录中，插件还会实时推送文件上传进度（已存在的文件自动跳过）。
 
 | 状态       | 说明     |
 | ---------- | -------- |
@@ -363,9 +365,9 @@ UPLOAD_ALLOWED_GROUPS=ID1,ID2
 ![实时进度](/img/captures/application/qq-bot/ch3-02.jpg)
 ![其他状态](/img/captures/application/qq-bot/ch3-03.jpg)
 
-2. `RconPlugin`
+{% label RconPlugin pink %}
 
-用于发送 RCON 命令到 `Left 4 Dead 2` 服务器，并回传执行结果，指令为 `/remote <指令>`。
+用于发送 `RCON` 命令到 `Left 4 Dead 2` 服务器，并回传执行结果，指令为 `/remote <指令>`。
 
 **配置文件**
 
@@ -380,12 +382,12 @@ RCON_ALLOWED_USERS=ID1,ID2
 
 基于 **起源引擎** 的游戏服务端启动之后，会额外开启一个 `TCP` 监听，用于接收远程发来的控制台命令，控制游戏服务端的运行。
 
-`RconPlugin` 会监听以 `/remote` 开头的 QQ 消息，通过 RCON 协议连接 `Left 4 Dead 2` 服务端，将消息中携带的命令转发给游戏服务器，拿到执行结果后回传给 QQ。
+`RconPlugin` 会监听以 `/remote` 开头的 QQ 消息，通过 `RCON` 协议连接 `Left 4 Dead 2` 服务端，将消息中携带的命令转发给游戏服务器，拿到执行结果后回传给 QQ。
 
-插件内部维护单例 RCON 长连接与异步锁，避免并发重复连接。
+插件内部维护单例 `RCON` 长连接与异步锁，避免并发重复连接。
 
 {% note info %}
-**RCON**（Remote Console）是 Valve 定义的 `TCP` 协议，用于向游戏服务器下发控制台命令，并将执行结果回传。**起源引擎** 实现了这套协议，`Left 4 Dead 2`、`Counter-Strike: Source` 等游戏都原生支持。
+`RCON`（Remote Console）是 Valve 定义的 `TCP` 协议，用于向游戏服务器下发控制台命令，并将执行结果回传。**起源引擎** 实现了这套协议，`Left 4 Dead 2`、`Counter-Strike: Source` 等游戏都原生支持。
 {% endnote %}
 
 仅 `RCON_ALLOWED_USERS` 白名单内的用户可用。
@@ -395,11 +397,11 @@ RCON_ALLOWED_USERS=ID1,ID2
 ![远程控制](/img/captures/application/qq-bot/ch3-04.jpg)
 ![错误指令](/img/captures/application/qq-bot/ch3-05.jpg)
 
-3. `HelpPlugin`
+{% label HelpPlugin pink %}
 
 用于获取所有插件的使用说明，指令为 `/help`。
 
-4. `ChatPlugin`
+{% label ChatPlugin pink %}
 
 用于和大模型对话，不需要指令前缀。
 
@@ -418,11 +420,11 @@ RCON_ALLOWED_USERS=ID1,ID2
 
 #### 协议核心
 
-`NapCatService` 是应用层的协议核心，它从 `WebSocket` 客户端接收 NapCat 事件，并按类型分发到插件模块中。
+`NapCatService` 是应用层的协议核心，它从 `WebSocket` 客户端接收 `NapCat` 事件，并按类型分发到插件模块中。
 
 **通信方法**
 
-`NapCatService` 定义了全局唯一一个和 NapCat 客户端直接通信的私有方法 `sendApiRequest`，并基于此封装了六个对其他模块公开的通信 API。
+`NapCatService` 定义了全局唯一一个和 `NapCat` 客户端直接通信的私有方法 `sendApiRequest`，并基于此封装了六个对其他模块公开的通信 API。
 
 | 方法                  | 说明                 |
 | --------------------- | -------------------- |
@@ -434,16 +436,16 @@ RCON_ALLOWED_USERS=ID1,ID2
 | getGroupFilesByFolder | 获取群文件夹文件列表 |
 
 {% note info %}
-`sendApiRequest` 可以调用任意的 NapCat `action`，但它不应该直接对外暴露，而是将协议实现细节封装在模块内部，只对外暴露语义化的业务接口。
+`sendApiRequest` 可以调用任意的 `action`，但它不应该直接对外暴露，而是将协议实现细节封装在模块内部，只对外暴露语义化的业务接口。
 {% endnote %}
 
 所有通信 API 的返回值统一是 `Promise<NapCatApiResponse>`，业务层可以通过 `await` 拿到 `data` 字段。
 
 **消息匹配**
 
-`WebSocket` 是全双工通信协议，请求和响应不能保证按顺序到达，因此会产生 **消息收发的时序性问题**。OneBot 11 WebSocket 通信约定：请求携带 `echo` 字段时，响应会原样回传这个 `echo`，发送方可以据此匹配。
+`WebSocket` 是全双工通信协议，请求和响应不能保证按顺序到达，因此会产生 **消息收发的时序性问题**。`OneBot 11` 通信约定：请求携带 `echo` 字段时，响应会原样回传这个 `echo`，发送方可以据此匹配。
 
-发送消息时生成一个随机的 `echo` 字符存入 `requestMap`：key = `echo`，value 存这个 Promise 的 `{resolve, reject}`，设置 `5000ms` 的超时定时器。当收到 NapCat 推送回来的消息时，根据 `echo` 从 `requestMap` 中取出存好的 `{resolve, reject}` 并执行对应操作。
+发送消息时生成一个随机的 `echo` 字符存入 `requestMap`：`key` = `echo`，`value` 存这个 `Promise` 的 `{resolve, reject}`，设置 `5000ms` 的超时定时器。当收到 `NapCat` 推送回来的消息时，根据 `echo` 从 `requestMap` 中取出存好的 `{resolve, reject}` 并执行对应操作。
 
 - 成功：清除超时计时器，`resolve` 返回响应；
 - 失败：清除超时计时器，`reject` 抛出错误。
@@ -488,7 +490,7 @@ private sendApiRequest(
 
 ## 接口层
 
-接口层为 **LLM API Server**，是一个基于 NestJS + LangChain 实现的独立部署的通用大模型对话服务，兼容 OpenAI 接口规范。
+接口层为 `LLM API Server`，是一个基于 `NestJS` + `LangChain` 实现的独立部署的通用大模型对话服务，兼容 `OpenAI` 接口规范。
 
 ### 核心功能
 
@@ -669,7 +671,7 @@ private readonly agent = createAgent({
 });
 ```
 
-1. 对话模型 `chatModel`
+{% label chatModel pink %}
 
 用于 Agent 主体推理，处理普通文本对话、工具调用，根据系统提示词输出简洁完整的回答。
 
@@ -687,7 +689,7 @@ private readonly chatModel = new ChatOpenAI({
 **LLM** 仅具备文本理解与生成能力，根据输入的上下文消息直接输出文本；**Agent** 以 **LLM** 作为 “大脑”，额外拥有 **自主决策、调用外部工具、循环执行任务** 的能力。
 {% endnote %}
 
-2. 视觉模型 `visionModel`
+{% label visionModel pink %}
 
 用于图片和视频内容识别，设置了较低的温度确保识图结果稳定。
 
@@ -702,10 +704,10 @@ private readonly visionModel = new ChatOpenAI({
 ```
 
 {% note info %}
-**temperature** 为模型温度参数，数值越高输出随机性、创造性越强；数值越低结果越稳定、可复现。识图场景使用较低温度，对话场景应适度提高温度确保表达自然。
+`temperature` 为模型温度参数，数值越高输出随机性、创造性越强；数值越低结果越稳定、可复现。识图场景使用较低温度，对话场景应适度提高温度确保表达自然。
 {% endnote %}
 
-3. 向量模型 `embeddingModel`
+{% label embeddingModel pink %}
 
 将用户提问文本转化为向量，用于余弦相似度计算，实现 **语义缓存**。
 
@@ -725,9 +727,9 @@ private readonly embeddingModel = new OpenAIEmbeddings({
 
 Agent 会根据用户的提问自主判断是否调用工具函数。
 
-系统内置了视觉识别工具 `VisionTool` 和联网搜索工具 `SearchTool`，工具函数使用 LangChain 的 `tool` 构造器结合 `Zod` 参数校验定义入参结构。
+系统内置了视觉识别工具 `VisionTool` 和联网搜索工具 `SearchTool`，工具函数使用 `LangChain` 的 `tool` 构造器结合 `Zod` 参数校验定义入参结构。
 
-1. 视觉识别工具 `VisionTool`
+{% label VisionTool pink %}
 
 用于解析图片、视频的媒体内容，当用户携带图片或视频链接提问时由 Agent 选择调用。
 
@@ -749,7 +751,7 @@ Agent 会根据用户的提问自主判断是否调用工具函数。
 
 接收媒体资源数组与内容识别指令，组装为 **约定格式的消息** 后发送到预先注入的视觉模型 `visionModel`，返回媒体内容识别结果。
 
-2. 联网搜索工具 `SearchTool`
+{% label SearchTool pink %}
 
 **入参结构**
 
